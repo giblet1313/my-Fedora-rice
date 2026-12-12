@@ -2,7 +2,7 @@
 set -e
 
 echo "Installing dependencies..."
-sudo dnf install -y git kitty waybar swaybg neovim
+sudo dnf install -y git kitty waybar swaybg neovim fuzzel
 
 echo "Backing up existing configs..."
 mkdir -p ~/.config_backup
@@ -21,7 +21,7 @@ elif [ -d ".config/mango" ]; then
 fi
 
 # Copy Kitty, Neovim, Waybar, and Wallpaper
-cp -r .config/{kitty,nvim,waybar} ~/.config/
+cp -r .config/{kitty,nvim,waybar,fuzzel} ~/.config/
 cp wallpapers/good.png ~/Pictures/wallpapers/good.png
 
 # Update hardcoded username path in MangoWM config to match the new user's home folder
