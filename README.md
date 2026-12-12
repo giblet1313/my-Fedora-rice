@@ -1,3 +1,5 @@
+> **Before use of config!** Please install **MangoWM** first or the configs will not work.
+
 This is the command to install my config:
 
 ```bash
