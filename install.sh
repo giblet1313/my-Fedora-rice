@@ -6,12 +6,22 @@ sudo dnf install -y git kitty waybar swaybg neovim fuzzel
 
 echo "Backing up existing configs..."
 mkdir -p ~/.config_backup
+mkdir -p ~/.local/share/fonts
+curl -fLo ~/.local/share/fonts/Iosevka.tar.xz https://github.com
+tar -xf ~/.local/share/fonts/Iosevka.tar.xz -C ~/.local/share/fonts
+rm ~/.local/share/fonts/Iosevka.tar.xz
+fc-cache -fv
 for dir in mango kitty nvim waybar; do
     [ -d ~/.config/$dir ] && cp -r ~/.config/$dir ~/.config_backup/
 done
 
 echo "Installing MangoWM dotfiles..."
 mkdir -p ~/.config ~/Pictures/wallpapers
+mkdir -p ~/.local/share/fonts
+curl -fLo ~/.local/share/fonts/Iosevka.tar.xz https://github.com
+tar -xf ~/.local/share/fonts/Iosevka.tar.xz -C ~/.local/share/fonts
+rm ~/.local/share/fonts/Iosevka.tar.xz
+fc-cache -fv
 
 # Copy MangoWM config (supports both stowed and flat folder layouts)
 if [ -d "mango/.config/mango" ]; then
